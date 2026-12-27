@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kolase Atensi — Rutan Kelas IIB Gianyar</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -15,7 +12,7 @@
     }
 
     body {
-      font-family: 'Poppins', sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: #E0E2E3;
       color: #07213D;
       padding: 20px;
@@ -57,7 +54,7 @@
     }
 
     .header-text h1 {
-      font-family: 'Montserrat', sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 23px;
       font-weight: 800;
       margin-bottom: 5px;
@@ -65,34 +62,10 @@
     }
 
     .header-text h2 {
-      font-family: 'Montserrat', sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 26px;
       font-weight: 700;
       line-height: 1.2;
-    }
-
-    .institution-mark {
-      width: 72px;
-      min-width: 72px;
-      height: 60px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(238, 191, 99, .75);
-      border-radius: 8px;
-      color: #EEBF63;
-      font-family: 'Montserrat', sans-serif;
-      letter-spacing: .5px;
-    }
-
-    .institution-mark span {
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .institution-mark strong {
-      font-size: 10px;
     }
 
     .content-wrapper {
@@ -229,7 +202,7 @@
       padding: 12px 24px;
       font-size: 1rem;
       font-weight: 600;
-      font-family: 'Poppins', sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       border: none;
       border-radius: 8px;
       cursor: pointer;
@@ -300,7 +273,7 @@
       border-radius: 4px;
       background: #fff;
       color: #07213D;
-      font-family: 'Poppins', sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .footer-text {
@@ -340,9 +313,6 @@
       body { padding: 8px; align-items: flex-start; }
       .header { padding: 12px 8px; }
       .logo-container { width: 42px; height: 42px; }
-      .institution-mark { width: 50px; min-width: 50px; height: 42px; }
-      .institution-mark span { font-size: 11px; }
-      .institution-mark strong { font-size: 8px; }
       .header-text { margin: 0 8px; }
       .header-text h1 { font-size: 15px; }
       .header-text h2 { font-size: 13px; }
@@ -368,7 +338,7 @@
         <h1 id="report-title">LAPORAN ATENSI KEGIATAN</h1>
         <h2>RUMAH TAHANAN NEGARA KELAS IIB GIANYAR</h2>
       </div>
-      <div class="institution-mark" aria-label="Rutan Gianyar"><span>RUTAN</span><strong>GIANYAR</strong></div>
+      <img src="assets/logo2.png" alt="Logo asli Pemasyarakatan" class="logo-container" loading="lazy">
     </div>
 
     <div class="content-wrapper">
@@ -417,7 +387,7 @@
       <div class="footer-input">
         <input type="text" id="footer-text-input" placeholder="Seksi / bagian kegiatan">
       </div>
-      <div class="footer-meta" id="footer-meta">🕒 Waktu dan 📍 lokasi akan dicantumkan saat kolase dibuat.</div>
+      <div class="footer-meta" id="footer-meta">🕒 Waktu akan otomatis dicantumkan saat kolase dibuat.</div>
       <div class="footer-copyright">ALAT BANTU DOKUMENTASI KEGIATAN</div>
     </div>
   </div>

@@ -4,4 +4,4 @@ A browser-based activity report collage tool. Add up to eight photos, reorder th
 
 ## Run locally
 
-Open `index.html` in a modern browser. Geolocation labels are added when the user allows location access.
+Open `index.html` in a modern browser. The collage records the current time in WITA; it does not request or collect location data.
