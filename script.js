@@ -115,11 +115,6 @@ document.addEventListener("DOMContentLoaded", function () {
           img.onload = function () {
             item.innerHTML = "";
             item.classList.add("has-image");
-            const sourceRatio = img.naturalWidth / img.naturalHeight;
-            item.style.aspectRatio = sourceRatio < 0.66 ? "9 / 16"
-              : sourceRatio < 0.9 ? "3 / 4"
-                : sourceRatio <= 1.15 ? "1 / 1"
-                  : sourceRatio <= 1.55 ? "4 / 3" : "16 / 9";
             item.appendChild(img);
 
           const deleteBtn = document.createElement("button");

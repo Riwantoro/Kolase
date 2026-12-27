@@ -24,7 +24,7 @@
       margin: 0;
       padding: 28px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
       background: var(--canvas);
       color: var(--ink);
@@ -33,7 +33,7 @@
 
     .template-container {
       width: min(100%, 1160px);
-      overflow: hidden;
+      overflow: visible;
       background: var(--paper);
       border: 1px solid #e3e9ef;
       border-radius: 18px;
@@ -50,6 +50,7 @@
       color: #fff;
       background: linear-gradient(120deg, var(--navy-deep), var(--navy));
       border-bottom: 4px solid var(--gold);
+      border-radius: 17px 17px 0 0;
     }
 
     .logo-container {
@@ -100,7 +101,7 @@
       position: relative;
       width: 100%;
       align-self: start;
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 16 / 9;
       overflow: hidden;
       cursor: pointer;
       background: #eef1f4;
@@ -159,10 +160,20 @@
     }
 
     .actions {
+      position: sticky;
+      bottom: 12px;
+      z-index: 5;
+      width: fit-content;
       display: flex;
-      justify-content: flex-end;
+      justify-content: center;
       gap: 10px;
-      margin: 18px 0 0;
+      margin: 14px auto;
+      padding: 8px;
+      background: rgba(255, 255, 255, .95);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(16, 43, 70, .15);
+      backdrop-filter: blur(10px);
     }
 
     .photo-grid.rows-1 { grid-template-rows: auto; }
@@ -242,6 +253,7 @@
       color: var(--ink);
       background: #f7f9fb;
       border-top: 1px solid var(--line);
+      border-radius: 0 0 17px 17px;
     }
 
     .footer-meta { color: var(--muted); font-size: 13px; line-height: 1.5; text-align: center; white-space: pre-line; }
@@ -264,7 +276,7 @@
       .photo-grid { gap: 0; padding: 0; border: 0; border-radius: 0; }
       .upload-label { font-size: 11px; }
       .upload-label::before { width: 29px; height: 29px; font-size: 21px; }
-      .actions { gap: 8px; }
+      .actions { bottom: 8px; width: calc(100% - 16px); gap: 8px; margin: 8px; }
       button { flex: 1; min-width: 0; padding: 11px 8px; font-size: 11px; }
       .footer { padding: 15px 12px; }
     }
