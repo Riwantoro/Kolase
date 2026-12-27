@@ -2,13 +2,10 @@ document.addEventListener("DOMContentLoaded", function () {
   const photoItems = document.querySelectorAll(".photo-item");
   const resetBtn = document.getElementById("reset-btn");
   const downloadBtn = document.getElementById("download-btn");
-  const footerTextInput = document.getElementById("footer-text-input");
   const footerMeta = document.getElementById("footer-meta");
-  const reportTitle = document.getElementById("report-title");
   const photoGrid = document.querySelector(".photo-grid");
   const MAX_IMAGE_DIMENSION = 1600;
   const JPEG_QUALITY = 0.9;
-  const BASE_REPORT_TITLE = "LAPORAN ATENSI KEGIATAN";
 
   // Fungsi untuk menghitung jumlah foto yang diunggah
   function countUploadedPhotos() {
@@ -40,8 +37,10 @@ document.addEventListener("DOMContentLoaded", function () {
     photoGrid.classList.add(`rows-${rows}`);
 
     // Layout khusus saat ada 5 foto: 2 - 1 (melebar) - 2
+    photoGrid.classList.toggle("layout-1", uploadedCount === 1);
+    photoGrid.classList.toggle("layout-3", uploadedCount === 3);
     photoGrid.classList.toggle("layout-5", uploadedCount === 5);
-    photoGrid.classList.toggle("layout-2", uploadedCount === 2);
+    photoGrid.classList.toggle("layout-7", uploadedCount === 7);
   }
 
   function formatReportTime() {
@@ -116,6 +115,11 @@ document.addEventListener("DOMContentLoaded", function () {
           img.onload = function () {
             item.innerHTML = "";
             item.classList.add("has-image");
+            const sourceRatio = img.naturalWidth / img.naturalHeight;
+            item.style.aspectRatio = sourceRatio < 0.66 ? "9 / 16"
+              : sourceRatio < 0.9 ? "3 / 4"
+                : sourceRatio <= 1.15 ? "1 / 1"
+                  : sourceRatio <= 1.55 ? "4 / 3" : "16 / 9";
             item.appendChild(img);
 
           const deleteBtn = document.createElement("button");
@@ -139,9 +143,10 @@ document.addEventListener("DOMContentLoaded", function () {
   function resetPhotoItem(item) {
     const index = item.dataset.index;
     item.classList.remove("has-image");
+    item.style.removeProperty("aspect-ratio");
     item.innerHTML = `
       <input type="file" accept="image/*" class="upload-input" id="upload-input-${index}">
-      <label for="upload-input-${index}" class="upload-label">Upload Foto ${index}</label>
+      <label for="upload-input-${index}" class="upload-label">Tambah foto ${index}</label>
     `;
     const newInput = item.querySelector(".upload-input");
     setupUploadInput(newInput, item);
@@ -225,8 +230,5 @@ document.addEventListener("DOMContentLoaded", function () {
     },
   });
 
-  footerTextInput.addEventListener("input", function () {
-    const unit = footerTextInput.value.trim().toUpperCase();
-    reportTitle.textContent = unit ? `${BASE_REPORT_TITLE} ${unit}` : BASE_REPORT_TITLE;
-  });
+
 });
