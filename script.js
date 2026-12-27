@@ -8,9 +8,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const photoGrid = document.querySelector(".photo-grid");
   const MAX_IMAGE_DIMENSION = 1600;
   const JPEG_QUALITY = 0.9;
-  const LAPAS_CENTER = { latitude: -8.67349, longitude: 115.16952 };
-  const LAPAS_RADIUS_METERS = 2000;
-  const LAPAS_NAME = "Lapas Kelas IIA Kerobokan, Kerobokan Kelod, Kuta Utara";
+  const RUTAN_CENTER = { latitude: -8.54065, longitude: 115.32572 };
+  const RUTAN_RADIUS_METERS = 2000;
+  const RUTAN_NAME = "Rutan Kelas IIB Gianyar, Jalan Ngurah Rai I/3, Gianyar";
   const BASE_REPORT_TITLE = "LAPORAN ATENSI KEGIATAN";
 
   // Fungsi untuk menghitung jumlah foto yang diunggah
@@ -64,10 +64,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function distanceInMeters(latitude, longitude) {
     const toRadians = (degrees) => (degrees * Math.PI) / 180;
-    const latDelta = toRadians(latitude - LAPAS_CENTER.latitude);
-    const lonDelta = toRadians(longitude - LAPAS_CENTER.longitude);
+    const latDelta = toRadians(latitude - RUTAN_CENTER.latitude);
+    const lonDelta = toRadians(longitude - RUTAN_CENTER.longitude);
     const a = Math.sin(latDelta / 2) ** 2
-      + Math.cos(toRadians(LAPAS_CENTER.latitude)) * Math.cos(toRadians(latitude)) * Math.sin(lonDelta / 2) ** 2;
+      + Math.cos(toRadians(RUTAN_CENTER.latitude)) * Math.cos(toRadians(latitude)) * Math.sin(lonDelta / 2) ** 2;
 
     return 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
@@ -82,8 +82,8 @@ document.addEventListener("DOMContentLoaded", function () {
         ({ coords }) => {
           const distance = distanceInMeters(coords.latitude, coords.longitude);
           resolve({
-            label: distance <= LAPAS_RADIUS_METERS
-              ? `📍 Lokasi: ${LAPAS_NAME}`
+            label: distance <= RUTAN_RADIUS_METERS
+              ? `📍 Lokasi: ${RUTAN_NAME}`
               : `📍 Lokasi: ${coords.latitude.toFixed(5)}, ${coords.longitude.toFixed(5)} (Google Maps)`,
           });
         },
