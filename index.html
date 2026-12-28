@@ -145,6 +145,7 @@
       height: 100%;
       object-fit: cover;
       background: #eef1f4;
+      border-radius: 0;
     }
 
     .upload-input {
@@ -283,7 +284,14 @@
       border-radius: 0 0 17px 17px;
     }
 
-    .footer-meta { color: var(--muted); font-size: 13px; line-height: 1.5; text-align: center; white-space: pre-line; }
+    .header-meta {
+      margin-top: 7px;
+      color: rgba(255, 255, 255, .88);
+      font-size: 12px;
+      line-height: 1.25;
+      text-align: center;
+      white-space: pre-line;
+    }
     .footer-copyright { margin-top: 7px; color: #82909c; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-align: center; }
     .photo-item.hidden-for-download { display: none; }
 
@@ -299,6 +307,7 @@
       .logo-container { width: 38px; height: 42px; flex-basis: 38px; }
       .header-text h1 { margin-bottom: 7px; font-size: 15px; }
       .header-text h2 { padding: 6px 8px; font-size: 10px; letter-spacing: .01em; }
+      .header-meta { margin-top: 5px; font-size: 9px; }
       .content-wrapper { padding: 0; }
       .photo-grid { gap: 5px; padding: 0; border: 0; border-radius: 0; }
       .upload-label { font-size: 11px; }
@@ -316,6 +325,7 @@
       <div class="header-text">
         <h1 id="report-title">LAPORAN ATENSI KEGIATAN</h1>
         <h2>RUTAN KELAS IIB GIANYAR</h2>
+        <div class="header-meta" id="footer-meta">Tanggal dan waktu akan dicantumkan pada kolase.</div>
       </div>
       <img src="assets/logo2.png" alt="Logo asli Pemasyarakatan" class="logo-container" loading="lazy">
     </div>
@@ -363,7 +373,6 @@
     </div>
 
     <div class="footer">
-      <div class="footer-meta" id="footer-meta">Tanggal dan waktu akan dicantumkan saat kolase diunduh.</div>
       <div class="footer-copyright">ALAT BANTU DOKUMENTASI KEGIATAN</div>
     </div>
   </div>
