@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function updateReportMeta() {
-    footerMeta.textContent = `🕒 Dibuat: ${formatReportTime()}`;
+    footerMeta.textContent = formatReportTime();
   }
 
   function loadImageFromFile(file) {
