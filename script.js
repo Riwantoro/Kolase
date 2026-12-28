@@ -103,14 +103,6 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function setupUploadInput(input, item) {
-    const label = item.querySelector(`label[for="${input.id}"]`);
-    if (label) {
-      label.addEventListener("click", function (event) {
-        event.preventDefault();
-        input.click();
-      });
-    }
-
     input.addEventListener("change", async function (e) {
       const file = e.target.files[0];
       if (!file) {
