@@ -250,11 +250,16 @@
       border-color: #cbd6df;
     }
 
-    button#download-btn {
+    button#download-btn,
+    button#save-to-photos-btn {
       color: var(--navy-deep);
       background: var(--gold);
       border-color: var(--gold);
     }
+
+    button[hidden] { display: none; }
+    .save-status { margin: 0 10px 10px; color: var(--muted); font-size: 12px; text-align: center; }
+    .save-status:empty { display: none; }
 
     .delete-btn {
       position: absolute;
@@ -298,7 +303,8 @@
     .template-container.downloading .actions,
     .template-container.downloading .delete-btn,
     .template-container.downloading .upload-label,
-    .template-container.downloading .footer-copyright { display: none; }
+    .template-container.downloading .footer-copyright,
+    .template-container.downloading .save-status { display: none; }
 
     @media (max-width: 640px) {
       body { padding: 10px; align-items: flex-start; }
@@ -369,7 +375,9 @@
       <div class="actions">
         <button id="reset-btn">Kosongkan</button>
         <button id="download-btn">Unduh Kolase PNG</button>
+        <button id="save-to-photos-btn" hidden>Simpan ke Foto</button>
       </div>
+      <div class="save-status" id="save-status" role="status" aria-live="polite"></div>
     </div>
 
     <div class="footer">

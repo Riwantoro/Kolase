@@ -2,10 +2,13 @@ document.addEventListener("DOMContentLoaded", function () {
   const photoItems = document.querySelectorAll(".photo-item");
   const resetBtn = document.getElementById("reset-btn");
   const downloadBtn = document.getElementById("download-btn");
+  const saveToPhotosBtn = document.getElementById("save-to-photos-btn");
+  const saveStatus = document.getElementById("save-status");
   const footerMeta = document.getElementById("footer-meta");
   const photoGrid = document.querySelector(".photo-grid");
   const MAX_IMAGE_DIMENSION = 3200;
   const JPEG_QUALITY = 0.97;
+  let lastGeneratedFile = null;
 
   // Fungsi untuk menghitung jumlah foto yang diunggah
   function countUploadedPhotos() {
@@ -197,11 +200,21 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
     html2canvas(templateContainer, options)
-      .then((canvas) => {
+      .then((canvas) => new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("PNG tidak dapat dibuat.")), "image/png");
+      }))
+      .then((blob) => {
+        const filename = `laporan-atensi-${Date.now()}.png`;
+        lastGeneratedFile = new File([blob], filename, { type: "image/png" });
+        saveToPhotosBtn.hidden = false;
+        saveStatus.textContent = "Tekan Simpan ke Foto untuk membuka menu berbagi, lalu pilih Simpan Gambar.";
+
+        const downloadUrl = URL.createObjectURL(blob);
         const link = document.createElement("a");
-        link.download = `laporan-atensi-${Date.now()}.png`;
-        link.href = canvas.toDataURL("image/png", 1.0);
+        link.download = filename;
+        link.href = downloadUrl;
         link.click();
+        window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 60000);
       })
       .catch((error) => {
         console.error("Error generating canvas:", error);
@@ -213,6 +226,33 @@ document.addEventListener("DOMContentLoaded", function () {
         });
         templateContainer.classList.remove("downloading");
       });
+  });
+
+
+  saveToPhotosBtn.addEventListener("click", async function () {
+    if (!lastGeneratedFile) return;
+
+    const shareData = {
+      files: [lastGeneratedFile],
+      title: "Kolase Rutan Kelas IIB Gianyar",
+    };
+    const canShareFile = typeof navigator.share === "function"
+      && typeof navigator.canShare === "function"
+      && navigator.canShare({ files: shareData.files });
+
+    if (!canShareFile) {
+      saveStatus.textContent = "Berkas PNG sudah diunduh. Buka di Files, lalu pilih Bagikan > Simpan Gambar.";
+      return;
+    }
+
+    saveStatus.textContent = "Pilih Simpan Gambar pada menu berbagi.";
+    try {
+      await navigator.share(shareData);
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        saveStatus.textContent = "Berkas PNG tetap tersedia di Downloads. Buka lalu pilih Bagikan > Simpan Gambar.";
+      }
+    }
   });
 
   new Sortable(photoGrid, {
