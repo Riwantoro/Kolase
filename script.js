@@ -4,8 +4,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const downloadBtn = document.getElementById("download-btn");
   const footerMeta = document.getElementById("footer-meta");
   const photoGrid = document.querySelector(".photo-grid");
-  const MAX_IMAGE_DIMENSION = 1600;
-  const JPEG_QUALITY = 0.9;
+  const MAX_IMAGE_DIMENSION = 3200;
+  const JPEG_QUALITY = 0.97;
 
   // Fungsi untuk menghitung jumlah foto yang diunggah
   function countUploadedPhotos() {
@@ -173,8 +173,9 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
 
+    const outputScale = Math.max(2, Math.min(5, 2400 / templateContainer.clientWidth));
     const options = {
-      scale: 2,
+      scale: outputScale,
       useCORS: true,
       allowTaint: true,
       backgroundColor: null,
